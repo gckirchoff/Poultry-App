@@ -11,6 +11,11 @@ export type TimePeriod = {
 	converter: (val: number) => number;
 };
 
+export type EggsProduced = {
+	total: number;
+	chickenEggsWorth: number;
+};
+
 export const birdStats = {
 	chicken: {
 		ouncesFeedPerWeek: 35,

@@ -1,44 +1,13 @@
 <script lang="ts">
-	import {
-		birdStats,
-		defaultNewBird,
-		dozen,
-		ouncesPerPound,
-		timePeriods,
-		type BirdSpecies
-	} from './constants';
-	import { calculateTotalEggs } from './logic';
+	import { defaultNewBird, timePeriods } from './constants';
+	import { calculateFinances, calculateTotalEggs, PositiveNumber } from './logic.svelte';
 
 	let newBird = $state(defaultNewBird);
 	let birds = $state([
 		{ name: 'Frank', species: 'duck', isLaying: false },
 		{ name: 'Sally', species: 'chicken', isLaying: true },
-		{ name: 'Martha', species: 'turkey', isLaying: true },
+		{ name: 'Martha', species: 'turkey', isLaying: true }
 	]);
-
-	class PositiveNumber {
-		#value = $state(0);
-		errorMessage = $state('');
-
-		constructor(initialValue: number) {
-			if (initialValue !== undefined) {
-				this.#value = initialValue;
-			}
-		}
-
-		get value() {
-			return this.#value;
-		}
-
-		set value(newValue) {
-			this.#value = newValue;
-		}
-
-		validate = () => {
-			const isInvalid = this.#value < 0;
-			this.errorMessage = isInvalid ? 'Number must be positive' : '';
-		};
-	}
 
 	let costPerDozen = new PositiveNumber(3);
 	let feedCostPerPound = new PositiveNumber(0.5);
@@ -63,27 +32,9 @@
 
 	let eggsProduced = $derived(calculateTotalEggs(birds, reportWindow));
 
-	let finances = $derived.by(() => {
-		const dozensOfChickenEggsProduced = eggsProduced.chickenEggsWorth / dozen;
-		const valueOfEggsProduced = dozensOfChickenEggsProduced * costPerDozen.value;
-
-		const totalCosts = birds.reduce((acc, bird) => {
-			const stats = birdStats[bird.species as BirdSpecies];
-			const costPerOunceFeed = feedCostPerPound.value / ouncesPerPound;
-			const birdCosts = reportWindow.converter(costPerOunceFeed * stats.ouncesFeedPerWeek);
-			acc += birdCosts;
-
-			return acc;
-		}, 0);
-
-		const profit = valueOfEggsProduced - totalCosts;
-
-		return {
-			revenue: valueOfEggsProduced,
-			costs: totalCosts,
-			profit
-		};
-	});
+	let finances = $derived(
+		calculateFinances(eggsProduced, costPerDozen, feedCostPerPound, reportWindow, birds)
+	);
 </script>
 
 <div class="container">
