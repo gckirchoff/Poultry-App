@@ -127,7 +127,7 @@
 	</section>
 	<section>
 		<div class="space-between">
-			<h2>Your Flock</h2>
+			<h2>Flock</h2>
 			<span>{birds.length} birds</span>
 		</div>
 
