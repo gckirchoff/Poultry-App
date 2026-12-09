@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { defaultNewBird, timePeriods } from './constants';
+	import BirdForm, { type NewBird } from './BirdForm';
+	import { timePeriods } from './constants';
 	import { calculateFinances, calculateTotalEggs, PositiveNumber } from './logic.svelte';
 
-	let newBird = $state(defaultNewBird);
 	let birds = $state([
 		{ name: 'Frank', species: 'duck', isLaying: false },
 		{ name: 'Sally', species: 'chicken', isLaying: true },
@@ -14,17 +14,9 @@
 
 	let reportWindow = $state(timePeriods[1]);
 
-	const handleSubmit = (
-		event: SubmitEvent & {
-			currentTarget: EventTarget & HTMLFormElement;
-		}
-	) => {
-		event.preventDefault();
+	const handleSubmit = (newBird: NewBird) => {
 		birds.push(newBird);
-		newBird = defaultNewBird;
 	};
-
-	let buttonDisabled = $derived(newBird.name === '' || newBird.species === '');
 
 	const removeBird = (birdIndex: number) => {
 		birds.splice(birdIndex, 1);
@@ -39,42 +31,7 @@
 
 <div class="container">
 	<section>
-		<h2>Add Bird</h2>
-		<form onsubmit={handleSubmit} class="bird-form">
-			<label>
-				Name
-				<input placeholder="Name..." bind:value={newBird.name} />
-			</label>
-
-			<label>
-				Species
-				<div>
-					<label>
-						<input type="radio" bind:group={newBird.species} value="chicken" />
-						Chicken
-					</label>
-					<label>
-						<input type="radio" bind:group={newBird.species} value="duck" />
-						Duck
-					</label>
-					<label>
-						<input type="radio" bind:group={newBird.species} value="quail" />
-						Quail
-					</label>
-					<label>
-						<input type="radio" bind:group={newBird.species} value="turkey" />
-						Turkey
-					</label>
-				</div>
-			</label>
-
-			<label>
-				Laying
-				<input type="checkbox" bind:checked={newBird.isLaying} />
-			</label>
-
-			<button disabled={buttonDisabled}>Add Bird</button>
-		</form>
+		<BirdForm addBird={handleSubmit} />
 	</section>
 	<section>
 		<div class="space-between">
@@ -189,30 +146,6 @@
 		border: 1px solid rgb(60, 60, 60);
 		border-radius: 14px;
 		padding: 1rem;
-	}
-
-	.bird-form {
-		display: flex;
-		flex-direction: column;
-		gap: 1rem;
-		max-width: 24rem;
-
-		& > label {
-			display: flex;
-			flex-direction: column;
-			gap: 0.25rem;
-			align-items: flex-start;
-		}
-
-		button {
-			padding: 0.65rem 1rem;
-			font-weight: 600;
-			cursor: pointer;
-
-			&:disabled {
-				cursor: not-allowed;
-			}
-		}
 	}
 
 	.space-between {
