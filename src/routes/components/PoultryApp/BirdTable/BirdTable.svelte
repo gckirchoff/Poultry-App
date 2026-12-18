@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { fade } from 'svelte/transition';
 	import type { BirdTableProps } from './constants';
+	import { blur } from '#lib/transitions.ts';
 
 	let { birds, removeBird }: BirdTableProps = $props();
 </script>
@@ -21,7 +21,7 @@
 	</thead>
 	<tbody>
 		{#each birds as bird, i (bird.id)}
-			<tr transition:fade={{ duration: 2800 }}>
+			<tr transition:blur>
 				<td>{bird.name}</td>
 				<td>{bird.species}</td>
 				<!-- { laying: bird.isLaying, "not-laying": !bird.isLaying, 'laying-status': true }  -->
