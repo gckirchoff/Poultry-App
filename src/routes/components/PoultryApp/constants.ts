@@ -2,6 +2,7 @@ export type Bird = {
 	name: string;
 	species: string;
 	isLaying: boolean;
+	id: string;
 };
 
 export type BirdSpecies = 'chicken' | 'duck' | 'quail' | 'turkey';

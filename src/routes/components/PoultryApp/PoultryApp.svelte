@@ -5,9 +5,9 @@
 	import { calculateFinances, calculateTotalEggs, PositiveNumber } from './logic.svelte';
 
 	let birds = $state([
-		{ name: 'Frank', species: 'duck', isLaying: false },
-		{ name: 'Sally', species: 'chicken', isLaying: true },
-		{ name: 'Martha', species: 'turkey', isLaying: true }
+		{ name: 'Frank', species: 'duck', isLaying: false, id: crypto.randomUUID() },
+		{ name: 'Sally', species: 'chicken', isLaying: true, id: crypto.randomUUID() },
+		{ name: 'Martha', species: 'turkey', isLaying: true, id: crypto.randomUUID() }
 	]);
 
 	let costPerDozen = new PositiveNumber(3);
@@ -16,7 +16,11 @@
 	let reportWindow = $state(timePeriods[1]);
 
 	const handleSubmit = (newBird: NewBird) => {
-		birds.push(newBird);
+		const id = crypto.randomUUID();
+		birds.push({
+			...newBird,
+			id
+		});
 	};
 
 	const removeBird = (birdIndex: number) => {
@@ -42,7 +46,7 @@
 		<div class="space-between">
 			<h2>Financial Summary</h2>
 			<select bind:value={reportWindow}>
-				{#each timePeriods as timePeriod}
+				{#each timePeriods as timePeriod (timePeriod.label)}
 					<option value={timePeriod}>{timePeriod.label}</option>
 				{/each}
 			</select>
