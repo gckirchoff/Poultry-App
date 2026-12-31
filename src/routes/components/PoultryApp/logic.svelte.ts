@@ -26,9 +26,9 @@ export class PositiveNumber {
 
 export class Flock {
 	birds = $state([
-		// { name: 'Frank', species: 'duck', isLaying: false, id: crypto.randomUUID() },
-		// { name: 'Sally', species: 'chicken', isLaying: true, id: crypto.randomUUID() },
-		// { name: 'Martha', species: 'turkey', isLaying: true, id: crypto.randomUUID() }
+		{ name: 'Frank', species: 'duck', isLaying: false, id: crypto.randomUUID() },
+		{ name: 'Sally', species: 'chicken', isLaying: true, id: crypto.randomUUID() },
+		{ name: 'Martha', species: 'turkey', isLaying: true, id: crypto.randomUUID() }
 	]);
 
 	constructor() {}
