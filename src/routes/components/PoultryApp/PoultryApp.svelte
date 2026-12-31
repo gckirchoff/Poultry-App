@@ -1,36 +1,21 @@
 <script lang="ts">
-	import BirdForm, { type NewBird } from './BirdForm';
+	import BirdForm from './BirdForm';
 	import BirdTable from './BirdTable';
 	import Finances from './Finances';
+	import { Flock } from './logic.svelte';
 
-	let birds = $state([
-		{ name: 'Frank', species: 'duck', isLaying: false, id: crypto.randomUUID() },
-		{ name: 'Sally', species: 'chicken', isLaying: true, id: crypto.randomUUID() },
-		{ name: 'Martha', species: 'turkey', isLaying: true, id: crypto.randomUUID() }
-	]);
-
-	const handleSubmit = (newBird: NewBird) => {
-		const id = crypto.randomUUID();
-		birds.push({
-			...newBird,
-			id
-		});
-	};
-
-	const removeBird = (birdIndex: number) => {
-		birds.splice(birdIndex, 1);
-	};
+	let flock = new Flock();
 </script>
 
 <div class="container">
 	<section>
-		<BirdForm addBird={handleSubmit} />
+		<BirdForm addBird={flock.addBird} />
 	</section>
 	<section>
-		<BirdTable {birds} {removeBird} />
+		<BirdTable birds={flock.birds} removeBird={flock.removeBird} />
 	</section>
 	<section>
-		<Finances {birds} />
+		<Finances birds={flock.birds} />
 	</section>
 </div>
 
